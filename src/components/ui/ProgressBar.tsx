@@ -1,6 +1,6 @@
 export function ProgressBar({
   value,
-  colorClass = 'bg-teal-500',
+  colorClass = 'bg-ocean-700',
   trackClass = 'bg-mist-100',
   height = 'h-2',
 }: {

@@ -2,11 +2,17 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ListChecks } from 'lucide-react';
 import { modules } from '../data/curriculum';
 import { ModuleHeader } from '../components/lesson/ModuleHeader';
-import { LessonAccordion } from '../components/lesson/LessonAccordion';
+import { LessonList } from '../components/lesson/LessonList';
 import { ActivityCard } from '../components/activities/ActivityCard';
 import { Button } from '../components/ui/Button';
 import { useProgress } from '../state/ProgressContext';
 import type { ModuleId } from '../types';
+
+const modulePath: Record<string, string> = {
+  explore: '/explore',
+  analyze: '/analyze',
+  contribute: '/contribute',
+};
 
 const nextRoute: Partial<Record<ModuleId, { path: string; label: string }>> = {
   explore: { path: '/analyze', label: 'Analyze' },
@@ -27,9 +33,9 @@ export function ModulePage({ moduleId }: { moduleId: ModuleId }) {
 
       <section className="mb-10">
         <h2 className="font-display font-bold text-lg text-ink-900 mb-4 flex items-center gap-2">
-          <ListChecks className="w-5 h-5 text-teal-500" /> Lessons
+          <ListChecks className="w-5 h-5 text-ocean-700" /> Lessons
         </h2>
-        <LessonAccordion lessons={module.lessons} />
+        <LessonList lessons={module.lessons} basePath={modulePath[moduleId]} />
       </section>
 
       <section>

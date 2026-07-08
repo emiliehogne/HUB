@@ -7,7 +7,7 @@ export const modules: Module[] = [
     tagline: 'Discovering HUB Ocean',
     description:
       'Learn how to navigate the HUB Ocean platform, understand its data model, and find the datasets you need for your research.',
-    color: 'teal',
+    color: 'ocean',
     icon: 'compass',
     estimatedTime: '1.5 hrs',
     lessons: [
@@ -140,7 +140,7 @@ export const modules: Module[] = [
     tagline: 'Working with data',
     description:
       'Move from browsing to doing — visualize datasets, apply basic analysis techniques, and learn to interpret what the data is telling you.',
-    color: 'aqua',
+    color: 'slate',
     icon: 'chart',
     estimatedTime: '2 hrs',
     lessons: [
@@ -375,7 +375,7 @@ export const modules: Module[] = [
             {
               id: 'p1',
               author: 'Amara O.',
-              avatarColor: '#00B8C4',
+              avatarColor: '#2B5876',
               title: 'Shipping Lanes vs. Marine Protected Areas',
               summary: 'Investigates how much commercial shipping traffic crosses protected zones along the Norwegian coast.',
               stars: 4,

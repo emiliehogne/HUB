@@ -67,7 +67,7 @@ export function PeerReviewBlock({
                       onChange={(e) => setDraft((d) => ({ ...d, [sub.id]: e.target.value }))}
                       rows={2}
                       placeholder="Share something you liked or a suggestion..."
-                      className="w-full rounded-lg border border-mist-100 p-2.5 text-xs focus:border-teal-400 resize-none"
+                      className="w-full rounded-lg border border-mist-100 p-2.5 text-xs focus:border-ocean-600 resize-none"
                     />
                     <Button size="sm" className="mt-2" onClick={() => submitFeedback(sub.id)} disabled={!draft[sub.id]?.trim()}>
                       Send feedback
@@ -76,7 +76,7 @@ export function PeerReviewBlock({
                 ) : (
                   <button
                     onClick={() => setOpenId(sub.id)}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-teal-500 hover:text-teal-600 mt-3"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-ocean-700 hover:text-ocean-800 mt-3"
                   >
                     <MessageSquare className="w-3.5 h-3.5" /> Leave feedback
                   </button>

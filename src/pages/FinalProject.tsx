@@ -42,21 +42,18 @@ export function FinalProject() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ocean-900 to-ocean-800 p-6 sm:p-8 text-white mb-8">
-        <div className="absolute -right-10 -top-16 w-64 h-64 rounded-full bg-amber-500/20 blur-3xl" />
-        <div className="relative">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-ocean-800 flex items-center justify-center shadow-glow-teal">
-              <Flag className="w-4.5 h-4.5 text-white" />
-            </span>
-            <p className="text-xs font-bold uppercase tracking-widest text-aqua-300">Capstone Challenge</p>
-          </div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl mb-2.5">Final Project</h1>
-          <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
-            Combine everything from Explore, Analyze, and Contribute into one original ocean-data project — your
-            capstone for HUB Ocean Academy.
-          </p>
+      <div className="rounded-2xl bg-ocean-900 p-6 sm:p-8 text-white mb-8">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center">
+            <Flag className="w-4.5 h-4.5 text-white" />
+          </span>
+          <p className="text-xs font-bold uppercase tracking-widest text-ocean-200">Capstone Challenge</p>
         </div>
+        <h1 className="font-display font-bold text-2xl sm:text-3xl mb-2.5">Final Project</h1>
+        <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
+          Combine everything from Explore, Analyze, and Contribute into one original ocean-data project — your
+          capstone for HUB Ocean Academy.
+        </p>
       </div>
 
       {state.finalSubmitted ? (
@@ -75,7 +72,7 @@ export function FinalProject() {
         <>
           <section className="mb-8">
             <h2 className="font-display font-bold text-lg text-ink-900 mb-4 flex items-center gap-2">
-              <Milestone className="w-5 h-5 text-teal-500" /> Milestones ({finalMilestoneCount}/{milestones.length})
+              <Milestone className="w-5 h-5 text-ocean-700" /> Milestones ({finalMilestoneCount}/{milestones.length})
             </h2>
             <div className="space-y-2.5">
               {milestones.map((m) => {
@@ -85,7 +82,7 @@ export function FinalProject() {
                     key={m.id}
                     onClick={() => toggleFinalMilestone(m.id)}
                     className={`w-full text-left flex items-start gap-3.5 rounded-2xl border p-4 sm:p-5 transition-colors ${
-                      done ? 'border-kelp-500/30 bg-kelp-500/8' : 'border-mist-100 bg-white hover:border-teal-400'
+                      done ? 'border-kelp-500/30 bg-kelp-500/8' : 'border-mist-100 bg-white hover:border-ocean-600'
                     }`}
                   >
                     {done ? (
@@ -109,7 +106,7 @@ export function FinalProject() {
               <ul className="grid sm:grid-cols-2 gap-2.5">
                 {deliverables.map((d) => (
                   <li key={d} className="flex items-center gap-2 text-sm text-ink-700">
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" /> {d}
+                    <span className="w-1.5 h-1.5 rounded-full bg-ocean-600 shrink-0" /> {d}
                   </li>
                 ))}
               </ul>
@@ -125,7 +122,7 @@ export function FinalProject() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Mapping Plastic Hotspots Against River Outflows"
-                  className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-teal-400"
+                  className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-ocean-600"
                 />
               </div>
               <div>
@@ -135,7 +132,7 @@ export function FinalProject() {
                   onChange={(e) => setSummary(e.target.value)}
                   rows={4}
                   placeholder="Summarize your question, datasets, method, and key finding..."
-                  className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-teal-400 resize-none"
+                  className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-ocean-600 resize-none"
                 />
               </div>
               {!allMilestonesDone && (

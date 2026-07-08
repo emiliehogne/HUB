@@ -25,7 +25,7 @@ export function QuizBlock({
         </div>
         <button
           onClick={() => setRetaking(true)}
-          className="text-xs font-semibold text-teal-500 hover:text-teal-600 shrink-0"
+          className="text-xs font-semibold text-ocean-700 hover:text-ocean-800 shrink-0"
         >
           Retake
         </button>
@@ -53,7 +53,7 @@ export function QuizBlock({
         return (
           <div key={q.id} className="rounded-xl border border-mist-100 p-4">
             <p className="text-sm font-semibold text-ink-900 mb-3">
-              <span className="text-teal-500 mr-1.5">Q{idx + 1}.</span>
+              <span className="text-ocean-700 mr-1.5">Q{idx + 1}.</span>
               {q.prompt}
             </p>
             <div className="grid gap-2">
@@ -61,10 +61,10 @@ export function QuizBlock({
                 const isChosen = chosen === opt.id;
                 const showResult = submitted;
                 const isCorrectOpt = opt.correct;
-                let styles = 'border-mist-100 hover:border-teal-400 hover:bg-mist-50';
+                let styles = 'border-mist-100 hover:border-ocean-600 hover:bg-mist-50';
                 if (showResult && isCorrectOpt) styles = 'border-kelp-500 bg-kelp-500/8';
                 else if (showResult && isChosen && !isCorrectOpt) styles = 'border-coral-500 bg-coral-500/8';
-                else if (!showResult && isChosen) styles = 'border-teal-500 bg-teal-500/8';
+                else if (!showResult && isChosen) styles = 'border-ocean-700 bg-ocean-700/8';
 
                 return (
                   <button
@@ -77,7 +77,7 @@ export function QuizBlock({
                     {showResult && isChosen && !isCorrectOpt && <XCircle className="w-4 h-4 text-coral-500 shrink-0" />}
                     {!showResult && (
                       <span
-                        className={`w-4 h-4 rounded-full border-2 shrink-0 ${isChosen ? 'border-teal-500 bg-teal-500' : 'border-ink-500/30'}`}
+                        className={`w-4 h-4 rounded-full border-2 shrink-0 ${isChosen ? 'border-ocean-700 bg-ocean-700' : 'border-ink-500/30'}`}
                       />
                     )}
                     <span className="text-ink-900 font-medium">{opt.label}</span>
@@ -87,7 +87,7 @@ export function QuizBlock({
             </div>
             {submitted && (
               <div className="mt-3 flex gap-2 text-xs text-ink-500 bg-mist-50 rounded-lg p-3">
-                <HelpCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-teal-500" />
+                <HelpCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-ocean-700" />
                 <p>
                   <span className="font-semibold text-ink-700">
                     {chosen === correctOpt?.id ? 'Correct — ' : 'Not quite — '}

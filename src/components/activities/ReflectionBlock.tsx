@@ -34,7 +34,7 @@ export function ReflectionBlock({
         }}
         placeholder={placeholder}
         rows={4}
-        className="w-full rounded-xl border border-mist-100 p-3.5 text-sm text-ink-900 placeholder:text-ink-500/50 focus:border-teal-400 resize-none"
+        className="w-full rounded-xl border border-mist-100 p-3.5 text-sm text-ink-900 placeholder:text-ink-500/50 focus:border-ocean-600 resize-none"
       />
       <div className="flex items-center gap-3 mt-3">
         <Button size="sm" onClick={handleSave} disabled={!text.trim()}>
