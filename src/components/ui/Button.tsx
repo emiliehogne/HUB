@@ -11,7 +11,7 @@ const variants: Record<string, string> = {
   primary:
     'bg-ocean-900 text-white hover:bg-ocean-800 shadow-soft hover:shadow-soft-lg active:scale-[0.98]',
   secondary:
-    'bg-white text-ocean-900 border border-mist-100 hover:border-teal-400 hover:text-teal-500 shadow-soft active:scale-[0.98]',
+    'bg-white text-ocean-900 border border-mist-100 hover:border-ocean-600 hover:text-ocean-700 shadow-soft active:scale-[0.98]',
   ghost: 'bg-transparent text-ink-700 hover:bg-mist-100',
   success: 'bg-kelp-500 text-white hover:brightness-105 shadow-soft active:scale-[0.98]',
 };

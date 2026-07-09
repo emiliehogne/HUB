@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Trophy, Download, ArrowRight, Sparkles, Lock, Waves } from 'lucide-react';
+import { Trophy, Download, ArrowRight, Lock, Waves } from 'lucide-react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { AchievementBadge } from '../components/ui/AchievementBadge';
@@ -35,31 +35,22 @@ export function Completion() {
   ];
 
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute left-1/4 top-10 w-72 h-72 rounded-full bg-teal-400/15 blur-3xl animate-float" />
-        <div className="absolute right-1/4 top-40 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      </div>
-
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-8 py-14 sm:py-20 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-4 py-1.5 mb-6">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          <span className="text-xs font-bold text-amber-600 tracking-wide">MISSION COMPLETE</span>
-        </div>
-        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500 to-coral-500 flex items-center justify-center mx-auto mb-6 shadow-soft-lg animate-pop">
+    <div>
+      <div className="max-w-3xl mx-auto px-4 sm:px-8 py-14 sm:py-20 text-center">
+        <p className="text-xs font-bold text-amber-600 tracking-widest uppercase mb-6">Mission complete</p>
+        <div className="w-20 h-20 rounded-2xl bg-amber-500 flex items-center justify-center mx-auto mb-6 animate-pop">
           <Trophy className="w-10 h-10 text-white" />
         </div>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink-900 mb-3">Congratulations! 🎉</h1>
+        <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink-900 mb-3">Congratulations!</h1>
         <p className="text-ink-500 text-base max-w-md mx-auto leading-relaxed">
           You've completed HUB Ocean Academy — from exploring your first dataset to publishing an original ocean
           insight. The ocean needs more people like you.
         </p>
 
-        <Card className="mt-10 p-8 sm:p-10 text-left relative overflow-hidden border-2 border-aqua-200">
-          <div className="absolute inset-4 border border-dashed border-aqua-200 rounded-xl pointer-events-none" />
-          <div className="relative flex items-center justify-between mb-8">
+        <Card className="mt-10 p-8 sm:p-10 text-left border-2 border-mist-100">
+          <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-ocean-900 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-ocean-900 flex items-center justify-center">
                 <Waves className="w-5 h-5 text-white" />
               </div>
               <div className="leading-tight text-left">
@@ -69,13 +60,13 @@ export function Completion() {
             </div>
             <p className="text-[11px] font-semibold text-ink-500/60 uppercase tracking-widest">Certificate of Completion</p>
           </div>
-          <p className="relative text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">This certifies that</p>
-          <p className="relative font-display font-bold text-2xl sm:text-3xl text-ocean-900 mb-2">Ocean Explorer</p>
-          <p className="relative text-sm text-ink-500 leading-relaxed max-w-md">
+          <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">This certifies that</p>
+          <p className="font-display font-bold text-2xl sm:text-3xl text-ocean-900 mb-2">Ocean Explorer</p>
+          <p className="text-sm text-ink-500 leading-relaxed max-w-md">
             has successfully completed the HUB Ocean Academy curriculum, demonstrating the ability to explore,
             analyze, and contribute ocean data insights.
           </p>
-          <div className="relative flex items-center justify-between mt-10 pt-4 border-t border-mist-100">
+          <div className="flex items-center justify-between mt-10 pt-4 border-t border-mist-100">
             <div>
               <p className="text-xs font-semibold text-ink-900">HUB Ocean Academy</p>
               <p className="text-[11px] text-ink-500">Issued {new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>

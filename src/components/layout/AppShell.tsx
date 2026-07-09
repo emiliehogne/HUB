@@ -41,7 +41,7 @@ export function AppShell() {
             <Flame className="w-3.5 h-3.5 text-coral-500" fill="currentColor" />
             <span className="text-xs font-bold text-ink-900">6 day streak</span>
           </div>
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-aqua-400 to-ocean-800 flex items-center justify-center text-white text-xs font-bold shadow-soft">
+          <div className="w-9 h-9 rounded-full bg-ocean-800 flex items-center justify-center text-white text-xs font-bold shadow-soft">
             YO
           </div>
         </header>

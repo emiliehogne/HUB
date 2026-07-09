@@ -15,9 +15,7 @@ export function AchievementBadge({ badge, earned, size = 'md' }: { badge: Badge;
     >
       <div
         className={`${dims} rounded-2xl flex items-center justify-center relative ${
-          earned
-            ? 'bg-gradient-to-br from-teal-400 to-ocean-800 shadow-glow-teal'
-            : 'bg-mist-100 border border-dashed border-ink-500/20'
+          earned ? 'bg-ocean-800' : 'bg-mist-100 border border-dashed border-ink-500/20'
         }`}
       >
         <Icon name={badge.icon} className={`${iconSize} ${earned ? 'text-white' : 'text-ink-500/40'}`} />

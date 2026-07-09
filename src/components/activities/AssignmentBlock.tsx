@@ -48,7 +48,7 @@ export function AssignmentBlock({
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="e.g. How does shipping traffic overlap with marine protected areas?"
-          className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-teal-400"
+          className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-ocean-600"
         />
       </div>
 
@@ -64,7 +64,7 @@ export function AssignmentBlock({
                 key={name}
                 onClick={() => toggleDataset(name)}
                 className={`text-xs font-semibold rounded-full px-3.5 py-2 border transition-colors ${
-                  active ? 'bg-ocean-900 border-ocean-900 text-white' : 'border-mist-100 text-ink-700 hover:border-teal-400'
+                  active ? 'bg-ocean-900 border-ocean-900 text-white' : 'border-mist-100 text-ink-700 hover:border-ocean-600'
                 }`}
               >
                 {name}
@@ -81,7 +81,7 @@ export function AssignmentBlock({
           onChange={(e) => setInsight(e.target.value)}
           rows={3}
           placeholder="What do you expect to discover by combining these datasets?"
-          className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-teal-400 resize-none"
+          className="w-full rounded-xl border border-mist-100 p-3 text-sm focus:border-ocean-600 resize-none"
         />
       </div>
 
@@ -90,7 +90,7 @@ export function AssignmentBlock({
         <ul className="space-y-1.5">
           {content.deliverables.map((d) => (
             <li key={d} className="flex items-center gap-2 text-xs text-ink-500">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-400" /> {d}
+              <span className="w-1.5 h-1.5 rounded-full bg-ocean-600" /> {d}
             </li>
           ))}
         </ul>

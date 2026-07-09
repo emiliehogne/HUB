@@ -2,7 +2,7 @@ export function ProgressRing({
   value,
   size = 64,
   stroke = 6,
-  color = '#00B8C4',
+  color = '#2B5876',
   track = '#EEF2F6',
   children,
 }: {
