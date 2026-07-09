@@ -3,7 +3,7 @@ import { ArrowRight, ListChecks } from 'lucide-react';
 import { modules } from '../data/curriculum';
 import { ModuleHeader } from '../components/lesson/ModuleHeader';
 import { LessonList } from '../components/lesson/LessonList';
-import { ActivityCard } from '../components/activities/ActivityCard';
+import { ActivityList } from '../components/activities/ActivityList';
 import { Button } from '../components/ui/Button';
 import { useProgress } from '../state/ProgressContext';
 import type { ModuleId } from '../types';
@@ -40,11 +40,7 @@ export function ModulePage({ moduleId }: { moduleId: ModuleId }) {
 
       <section>
         <h2 className="font-display font-bold text-lg text-ink-900 mb-4">Activities</h2>
-        <div className="space-y-5">
-          {module.activities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))}
-        </div>
+        <ActivityList activities={module.activities} basePath={modulePath[moduleId]} />
       </section>
 
       {next && (

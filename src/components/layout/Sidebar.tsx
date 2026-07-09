@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Lock, CheckCircle2, Circle, Zap, Waves } from 'lucide-react';
+import { ChevronDown, Lock, CheckCircle2, Circle, Waves } from 'lucide-react';
 import { Icon } from '../ui/Icon';
 import { ProgressBar } from '../ui/ProgressBar';
 import { modules } from '../../data/curriculum';
@@ -25,8 +25,7 @@ const navItems: NavItem[] = [
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
-  const { moduleProgress, isModuleUnlocked, isLessonComplete, isActivityComplete, xp, level, xpIntoLevel, xpForNextLevel } =
-    useProgress();
+  const { moduleProgress, isModuleUnlocked, isLessonComplete, isActivityComplete } = useProgress();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ explore: true, analyze: true });
 
   const overallProgress = Math.round(navItems.reduce((sum, item) => sum + moduleProgress(item.id), 0) / navItems.length);
@@ -49,18 +48,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <span className="text-xs font-bold text-ocean-900">{overallProgress}%</span>
         </div>
         <ProgressBar value={overallProgress} colorClass="bg-ocean-700" />
-        <div className="flex items-center justify-between mt-3 mb-1">
-          <div className="flex items-center gap-1.5">
-            <div className="w-5 h-5 rounded-full bg-amber-500/15 flex items-center justify-center">
-              <Zap className="w-3 h-3 text-amber-500" fill="currentColor" />
-            </div>
-            <span className="text-xs font-semibold text-ink-700">Level {level}</span>
-          </div>
-          <span className="text-[11px] text-ink-500 font-medium">
-            {xpIntoLevel}/{xpForNextLevel} XP · {xp} total
-          </span>
-        </div>
-        <ProgressBar value={(xpIntoLevel / xpForNextLevel) * 100} colorClass="bg-amber-500" height="h-1.5" trackClass="bg-mist-100" />
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
@@ -135,26 +122,55 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                         onClick={onNavigate}
                         className="flex items-center gap-2 py-1 text-xs hover:text-ink-900"
                       >
-                        {done ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-kelp-500 shrink-0" />
-                        ) : (
-                          <Circle className="w-3.5 h-3.5 text-ink-500/30 shrink-0" />
+                        {({ isActive: current }) => (
+                          <>
+                            {done ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-kelp-500 shrink-0" />
+                            ) : current ? (
+                              <span className="w-3.5 h-3.5 rounded-full bg-ocean-900 shrink-0" />
+                            ) : (
+                              <Circle className="w-3.5 h-3.5 text-ink-500/30 shrink-0" />
+                            )}
+                            <span
+                              className={`truncate ${
+                                current ? 'text-ocean-900 font-bold' : done ? 'text-ink-500' : 'text-ink-700 font-medium'
+                              }`}
+                            >
+                              {lesson.title}
+                            </span>
+                          </>
                         )}
-                        <span className={`truncate ${done ? 'text-ink-500' : 'text-ink-700 font-medium'}`}>{lesson.title}</span>
                       </NavLink>
                     );
                   })}
                   {mod.activities.map((act) => {
                     const done = isActivityComplete(act.id);
                     return (
-                      <div key={act.id} className="flex items-center gap-2 py-1 text-xs">
-                        {done ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-kelp-500 shrink-0" />
-                        ) : (
-                          <Circle className="w-3.5 h-3.5 text-ink-500/30 shrink-0" />
+                      <NavLink
+                        key={act.id}
+                        to={`${item.path}/activity/${act.id}`}
+                        onClick={onNavigate}
+                        className="flex items-center gap-2 py-1 text-xs hover:text-ink-900"
+                      >
+                        {({ isActive: current }) => (
+                          <>
+                            {done ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-kelp-500 shrink-0" />
+                            ) : current ? (
+                              <span className="w-3.5 h-3.5 rounded-full bg-ocean-900 shrink-0" />
+                            ) : (
+                              <Circle className="w-3.5 h-3.5 text-ink-500/30 shrink-0" />
+                            )}
+                            <span
+                              className={`truncate ${
+                                current ? 'text-ocean-900 font-bold' : done ? 'text-ink-500' : 'text-ink-700 font-medium'
+                              }`}
+                            >
+                              {act.title}
+                            </span>
+                          </>
                         )}
-                        <span className={`truncate ${done ? 'text-ink-500' : 'text-ink-700 font-medium'}`}>{act.title}</span>
-                      </div>
+                      </NavLink>
                     );
                   })}
                 </div>
