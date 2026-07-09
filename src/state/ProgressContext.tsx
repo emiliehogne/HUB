@@ -5,16 +5,23 @@ import type { ModuleId } from '../types';
 interface ProgressState {
   completedLessons: Record<string, boolean>;
   completedActivities: Record<string, boolean>;
+  lessonCompletedAt: Record<string, string>;
+  activityCompletedAt: Record<string, string>;
   finalMilestones: Record<string, boolean>;
   finalSubmitted: boolean;
+  finalSubmittedAt?: string;
   reflections: Record<string, string>;
   welcomeStarted: boolean;
+  profileName: string;
+  profileColor: string;
 }
 
 const STORAGE_KEY = 'hub-ocean-academy-progress-v1';
 
 const seedState: ProgressState = {
   welcomeStarted: true,
+  profileName: 'Ocean Explorer',
+  profileColor: '#2B5876',
   completedLessons: {
     'explore-1': true,
     'explore-2': true,
@@ -28,6 +35,20 @@ const seedState: ProgressState = {
     'explore-scavenger': true,
     'explore-reflection': true,
     'analyze-challenge': true,
+  },
+  lessonCompletedAt: {
+    'explore-1': '2026-06-18T09:12:00.000Z',
+    'explore-2': '2026-06-18T09:40:00.000Z',
+    'explore-3': '2026-06-19T14:05:00.000Z',
+    'explore-4': '2026-06-19T14:26:00.000Z',
+    'analyze-1': '2026-06-25T10:02:00.000Z',
+    'analyze-2': '2026-06-25T10:31:00.000Z',
+  },
+  activityCompletedAt: {
+    'explore-quiz': '2026-06-19T14:35:00.000Z',
+    'explore-scavenger': '2026-06-20T11:10:00.000Z',
+    'explore-reflection': '2026-06-20T11:20:00.000Z',
+    'analyze-challenge': '2026-06-26T09:50:00.000Z',
   },
   finalMilestones: {},
   finalSubmitted: false,
@@ -44,22 +65,41 @@ type Action =
   | { type: 'TOGGLE_FINAL_MILESTONE'; milestoneId: string }
   | { type: 'SUBMIT_FINAL' }
   | { type: 'START_WELCOME' }
+  | { type: 'SET_PROFILE'; name?: string; color?: string }
   | { type: 'RESET' };
 
 function reducer(state: ProgressState, action: Action): ProgressState {
   switch (action.type) {
     case 'COMPLETE_LESSON':
-      return { ...state, completedLessons: { ...state.completedLessons, [action.lessonId]: true } };
+      return {
+        ...state,
+        completedLessons: { ...state.completedLessons, [action.lessonId]: true },
+        lessonCompletedAt: state.lessonCompletedAt[action.lessonId]
+          ? state.lessonCompletedAt
+          : { ...state.lessonCompletedAt, [action.lessonId]: new Date().toISOString() },
+      };
     case 'COMPLETE_ACTIVITY':
-      return { ...state, completedActivities: { ...state.completedActivities, [action.activityId]: true } };
+      return {
+        ...state,
+        completedActivities: { ...state.completedActivities, [action.activityId]: true },
+        activityCompletedAt: state.activityCompletedAt[action.activityId]
+          ? state.activityCompletedAt
+          : { ...state.activityCompletedAt, [action.activityId]: new Date().toISOString() },
+      };
     case 'SET_REFLECTION':
       return { ...state, reflections: { ...state.reflections, [action.activityId]: action.text } };
     case 'TOGGLE_FINAL_MILESTONE':
       return { ...state, finalMilestones: { ...state.finalMilestones, [action.milestoneId]: !state.finalMilestones[action.milestoneId] } };
     case 'SUBMIT_FINAL':
-      return { ...state, finalSubmitted: true };
+      return { ...state, finalSubmitted: true, finalSubmittedAt: new Date().toISOString() };
     case 'START_WELCOME':
       return { ...state, welcomeStarted: true };
+    case 'SET_PROFILE':
+      return {
+        ...state,
+        profileName: action.name ?? state.profileName,
+        profileColor: action.color ?? state.profileColor,
+      };
     case 'RESET':
       return seedState;
     default:
@@ -95,6 +135,7 @@ interface ProgressContextValue {
   toggleFinalMilestone: (milestoneId: string) => void;
   submitFinal: () => void;
   startWelcome: () => void;
+  setProfile: (patch: { name?: string; color?: string }) => void;
   reset: () => void;
   xp: number;
   totalXp: number;
@@ -192,6 +233,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       toggleFinalMilestone: (milestoneId: string) => dispatch({ type: 'TOGGLE_FINAL_MILESTONE', milestoneId }),
       submitFinal: () => dispatch({ type: 'SUBMIT_FINAL' }),
       startWelcome: () => dispatch({ type: 'START_WELCOME' }),
+      setProfile: (patch: { name?: string; color?: string }) => dispatch({ type: 'SET_PROFILE', ...patch }),
       reset: () => dispatch({ type: 'RESET' }),
       xp,
       totalXp: TOTAL_XP,

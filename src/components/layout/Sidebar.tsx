@@ -179,13 +179,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
-
-      <div className="p-4 border-t border-mist-100">
-        <div className="rounded-xl bg-ocean-900 p-3.5 text-white">
-          <p className="text-xs font-semibold text-ocean-200 mb-0.5">Ocean Discovery Mission</p>
-          <p className="text-[11px] text-white/70 leading-snug">Keep exploring to unlock the next chapter of your journey.</p>
-        </div>
-      </div>
     </aside>
   );
 }

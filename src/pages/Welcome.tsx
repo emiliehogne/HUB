@@ -27,7 +27,7 @@ export function Welcome() {
     <div>
       <section className="bg-ocean-950 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-14 sm:pb-16">
-          <p className="text-xs font-semibold tracking-widest uppercase text-ocean-200 mb-5">Ocean Discovery Mission</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-ocean-200 mb-5">HUB Ocean Academy</p>
           <h1 className="font-display font-bold text-3xl sm:text-5xl leading-tight max-w-2xl">
             Learn how to discover, analyze and contribute ocean data through HUB Ocean.
           </h1>

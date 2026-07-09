@@ -262,23 +262,86 @@ export const modules: Module[] = [
       {
         id: 'analyze-exercise',
         title: 'Interactive Exercise: Build a Quick Insight',
-        description: 'Practice selecting the right chart type for a dataset shape.',
-        xp: 20,
+        description: 'Work through a notebook to smooth noisy readings into a clear trend.',
+        xp: 25,
         content: {
-          kind: 'quiz',
-          questions: [
+          kind: 'notebook',
+          cells: [
             {
-              id: 'ex1',
-              prompt: 'You have five years of monthly plastic-debris counts for one bay. Which chart type communicates the trend most clearly?',
-              options: [
-                { id: 'a', label: 'A line chart over time', correct: true },
-                { id: 'b', label: 'A single pie chart' },
-                { id: 'c', label: 'A word cloud' },
-                { id: 'd', label: 'A single scalar number' },
-              ],
-              explanation: 'Time series data is best shown with a line or area chart so trends over time are visible.',
+              id: 'nb-intro',
+              type: 'markdown',
+              source:
+                '## Ocean Data Notebook — Sea Surface Temperature\n\nWe loaded a year of monthly readings for one buoy. Let’s see what the raw data looks like, then smooth it to reveal the trend.',
+            },
+            {
+              id: 'nb-load',
+              type: 'code',
+              source: 'import pandas as pd\n\ndf = pd.read_csv("buoy_monthly.csv")\ndf.head()',
+              output: {
+                kind: 'table',
+                columns: ['', 'month', 'temp'],
+                rows: [
+                  [0, 'Jan', 14.2],
+                  [1, 'Feb', 14.6],
+                  [2, 'Mar', 14.1],
+                  [3, 'Apr', 14.9],
+                  [4, 'May', 14.5],
+                ],
+              },
+            },
+            {
+              id: 'nb-plot-raw',
+              type: 'code',
+              source: "df['temp'].plot()",
+              output: {
+                kind: 'chart',
+                color: '#FF8A65',
+                data: [
+                  { label: 'Jan', value: 14.2 },
+                  { label: 'Feb', value: 14.6 },
+                  { label: 'Mar', value: 14.1 },
+                  { label: 'Apr', value: 14.9 },
+                  { label: 'May', value: 14.5 },
+                  { label: 'Jun', value: 15.2 },
+                  { label: 'Jul', value: 14.8 },
+                  { label: 'Aug', value: 15.6 },
+                  { label: 'Sep', value: 15.1 },
+                  { label: 'Oct', value: 15.9 },
+                  { label: 'Nov', value: 15.4 },
+                  { label: 'Dec', value: 16.2 },
+                ],
+              },
+            },
+            {
+              id: 'nb-transition',
+              type: 'markdown',
+              source:
+                'The raw readings jump around month to month. Write code in the cell below to smooth the series with a 3-month rolling average, then run it.',
             },
           ],
+          exercise: {
+            starterCode: "df['smoothed'] = df['temp']\ndf['smoothed'].plot()",
+            solutionPattern: "\\.rolling\\(\\s*3\\s*\\)\\s*\\.\\s*mean\\(\\s*\\)",
+            hint: "Use df['temp'].rolling(3).mean() — a 3-month rolling window, averaged.",
+            successMessage:
+              '`.rolling(3).mean()` averages each point with its two neighbors, smoothing the noise and revealing a steady warming trend.',
+            errorMessage: "AttributeError: that call doesn't produce a smoothed trend — try a different method.",
+            successChart: {
+              color: '#2B5876',
+              data: [
+                { label: 'Mar', value: 14.3 },
+                { label: 'Apr', value: 14.53 },
+                { label: 'May', value: 14.5 },
+                { label: 'Jun', value: 14.87 },
+                { label: 'Jul', value: 14.83 },
+                { label: 'Aug', value: 15.2 },
+                { label: 'Sep', value: 15.17 },
+                { label: 'Oct', value: 15.53 },
+                { label: 'Nov', value: 15.47 },
+                { label: 'Dec', value: 15.83 },
+              ],
+            },
+          },
         },
       },
     ],

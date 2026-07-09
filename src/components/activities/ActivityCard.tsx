@@ -6,6 +6,7 @@ import { ReflectionBlock } from './ReflectionBlock';
 import { DataChallengeBlock } from './DataChallengeBlock';
 import { AssignmentBlock } from './AssignmentBlock';
 import { PeerReviewBlock } from './PeerReviewBlock';
+import { NotebookBlock } from './NotebookBlock';
 import { useProgress } from '../../state/ProgressContext';
 import type { Activity } from '../../types';
 
@@ -56,6 +57,9 @@ export function ActivityCard({ activity }: { activity: Activity }) {
       )}
       {activity.content.kind === 'peer-review' && (
         <PeerReviewBlock content={activity.content} onComplete={handleComplete} alreadyComplete={complete} />
+      )}
+      {activity.content.kind === 'notebook' && (
+        <NotebookBlock content={activity.content} onComplete={handleComplete} alreadyComplete={complete} />
       )}
     </Card>
   );

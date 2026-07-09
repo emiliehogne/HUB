@@ -47,7 +47,7 @@ export function ModulePage({ moduleId }: { moduleId: ModuleId }) {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-mist-100 bg-white p-5 sm:p-6">
           <div>
             <p className="text-sm font-bold text-ink-900">
-              {progress === 100 ? `${module.title} complete!` : `Keep going in ${module.title}`}
+              {progress === 100 ? `${module.title} complete` : `Continuing ${module.title}`}
             </p>
             <p className="text-xs text-ink-500 mt-0.5">
               {progress === 100

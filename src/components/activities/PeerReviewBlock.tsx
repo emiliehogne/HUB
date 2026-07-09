@@ -88,7 +88,7 @@ export function PeerReviewBlock({
       })}
       {anyGiven && (
         <p className="text-xs font-semibold text-kelp-500 flex items-center gap-1.5">
-          <CheckCircle2 className="w-3.5 h-3.5" /> Activity complete — thanks for supporting your peers!
+          <CheckCircle2 className="w-3.5 h-3.5" /> Activity complete
         </p>
       )}
     </div>

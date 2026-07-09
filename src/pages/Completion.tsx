@@ -7,7 +7,7 @@ import { badges } from '../data/curriculum';
 import { useProgress } from '../state/ProgressContext';
 
 export function Completion() {
-  const { state, xp, earnedBadgeIds, level } = useProgress();
+  const { state, xp, earnedBadgeIds } = useProgress();
   const navigate = useNavigate();
 
   if (!state.finalSubmitted) {
@@ -16,7 +16,7 @@ export function Completion() {
         <div className="w-16 h-16 rounded-2xl bg-mist-100 flex items-center justify-center mx-auto mb-5">
           <Lock className="w-7 h-7 text-ink-500/50" />
         </div>
-        <h1 className="font-display font-bold text-xl text-ink-900 mb-2">Not there yet!</h1>
+        <h1 className="font-display font-bold text-xl text-ink-900 mb-2">Not available yet</h1>
         <p className="text-sm text-ink-500 mb-6">
           Submit your Final Project to unlock your certificate, stats, and completion badges.
         </p>
@@ -30,21 +30,20 @@ export function Completion() {
   const stats = [
     { label: 'Modules completed', value: '5/5' },
     { label: 'Total XP earned', value: xp },
-    { label: 'Learner level', value: level },
     { label: 'Badges unlocked', value: `${earnedBadgeIds.length}/${badges.length}` },
   ];
 
   return (
     <div>
       <div className="max-w-3xl mx-auto px-4 sm:px-8 py-14 sm:py-20 text-center">
-        <p className="text-xs font-bold text-amber-600 tracking-widest uppercase mb-6">Mission complete</p>
-        <div className="w-20 h-20 rounded-2xl bg-amber-500 flex items-center justify-center mx-auto mb-6 animate-pop">
+        <p className="text-xs font-bold text-amber-600 tracking-widest uppercase mb-6">Course complete</p>
+        <div className="w-20 h-20 rounded-2xl bg-amber-500 flex items-center justify-center mx-auto mb-6">
           <Trophy className="w-10 h-10 text-white" />
         </div>
-        <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink-900 mb-3">Congratulations!</h1>
+        <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink-900 mb-3">You've completed the course</h1>
         <p className="text-ink-500 text-base max-w-md mx-auto leading-relaxed">
-          You've completed HUB Ocean Academy — from exploring your first dataset to publishing an original ocean
-          insight. The ocean needs more people like you.
+          From exploring your first dataset to publishing an original ocean insight — you worked through all five
+          modules of HUB Ocean Academy.
         </p>
 
         <Card className="mt-10 p-8 sm:p-10 text-left border-2 border-mist-100">
@@ -61,7 +60,7 @@ export function Completion() {
             <p className="text-[11px] font-semibold text-ink-500/60 uppercase tracking-widest">Certificate of Completion</p>
           </div>
           <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">This certifies that</p>
-          <p className="font-display font-bold text-2xl sm:text-3xl text-ocean-900 mb-2">Ocean Explorer</p>
+          <p className="font-display font-bold text-2xl sm:text-3xl text-ocean-900 mb-2">{state.profileName}</p>
           <p className="text-sm text-ink-500 leading-relaxed max-w-md">
             has successfully completed the HUB Ocean Academy curriculum, demonstrating the ability to explore,
             analyze, and contribute ocean data insights.
@@ -84,7 +83,7 @@ export function Completion() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-14">
+        <div className="grid grid-cols-3 gap-3 mt-14">
           {stats.map((s) => (
             <Card key={s.label} className="p-4">
               <p className="font-display font-bold text-2xl text-ocean-900">{s.value}</p>

@@ -1,6 +1,6 @@
 export type ModuleId = 'welcome' | 'explore' | 'analyze' | 'contribute' | 'final' | 'completion';
 
-export type ActivityKind = 'quiz' | 'scavenger' | 'reflection' | 'data-challenge' | 'assignment' | 'peer-review';
+export type ActivityKind = 'quiz' | 'scavenger' | 'reflection' | 'data-challenge' | 'assignment' | 'peer-review' | 'notebook';
 
 export interface QuizOption {
   id: string;
@@ -65,13 +65,51 @@ export interface PeerReviewActivityContent {
   }[];
 }
 
+export interface NotebookTableOutput {
+  kind: 'table';
+  columns: string[];
+  rows: (string | number)[][];
+}
+
+export interface NotebookChartOutput {
+  kind: 'chart';
+  data: { label: string; value: number }[];
+  color: string;
+}
+
+export type NotebookOutput = NotebookTableOutput | NotebookChartOutput;
+
+export interface NotebookCell {
+  id: string;
+  type: 'markdown' | 'code';
+  source: string;
+  output?: NotebookOutput;
+}
+
+export interface NotebookExercise {
+  starterCode: string;
+  /** Regex (source string) the student's code must match to be considered correct. */
+  solutionPattern: string;
+  hint: string;
+  successMessage: string;
+  successChart: { data: { label: string; value: number }[]; color: string };
+  errorMessage: string;
+}
+
+export interface NotebookActivityContent {
+  kind: 'notebook';
+  cells: NotebookCell[];
+  exercise: NotebookExercise;
+}
+
 export type ActivityContent =
   | QuizActivityContent
   | ScavengerActivityContent
   | ReflectionActivityContent
   | DataChallengeActivityContent
   | AssignmentActivityContent
-  | PeerReviewActivityContent;
+  | PeerReviewActivityContent
+  | NotebookActivityContent;
 
 export interface Activity {
   id: string;

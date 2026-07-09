@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Flag, CheckCircle2, Circle, Send, ArrowRight, Milestone } from 'lucide-react';
+import { CheckCircle2, Circle, Send, ArrowRight, Milestone } from 'lucide-react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { useProgress } from '../state/ProgressContext';
@@ -43,12 +43,7 @@ export function FinalProject() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
       <div className="rounded-2xl bg-ocean-900 p-6 sm:p-8 text-white mb-8">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center">
-            <Flag className="w-4.5 h-4.5 text-white" />
-          </span>
-          <p className="text-xs font-bold uppercase tracking-widest text-ocean-200">Capstone Challenge</p>
-        </div>
+        <p className="text-xs font-bold uppercase tracking-widest text-ocean-200 mb-3">Capstone Challenge</p>
         <h1 className="font-display font-bold text-2xl sm:text-3xl mb-2.5">Final Project</h1>
         <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
           Combine everything from Explore, Analyze, and Contribute into one original ocean-data project — your
@@ -59,10 +54,9 @@ export function FinalProject() {
       {state.finalSubmitted ? (
         <Card className="p-6 sm:p-8 text-center border-kelp-500/30 bg-kelp-500/5">
           <CheckCircle2 className="w-12 h-12 text-kelp-500 mx-auto mb-4" />
-          <h2 className="font-display font-bold text-xl text-ink-900 mb-2">Final Project submitted!</h2>
+          <h2 className="font-display font-bold text-xl text-ink-900 mb-2">Final Project submitted</h2>
           <p className="text-sm text-ink-500 max-w-md mx-auto mb-6">
-            Great work, "{title || 'your capstone project'}" is complete. Head to the Completion page to see your
-            certificate and stats.
+            "{title || 'Your capstone project'}" is complete. The Completion page has your certificate and stats.
           </p>
           <Button onClick={() => navigate('/completion')} iconRight={<ArrowRight className="w-4 h-4" />}>
             View my Completion

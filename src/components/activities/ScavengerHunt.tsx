@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Search, PartyPopper } from 'lucide-react';
+import { CheckCircle2, Search } from 'lucide-react';
 import type { ScavengerItem } from '../../types';
 
 export function ScavengerHunt({
@@ -35,7 +35,7 @@ export function ScavengerHunt({
         </div>
         {allFound && (
           <div className="flex items-center gap-1.5 text-sm font-semibold text-kelp-500">
-            <PartyPopper className="w-4 h-4" /> Hunt complete!
+            <CheckCircle2 className="w-4 h-4" /> Hunt complete
           </div>
         )}
       </div>

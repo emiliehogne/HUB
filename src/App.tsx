@@ -9,6 +9,7 @@ import { LessonPage } from './pages/LessonPage';
 import { ActivityPage } from './pages/ActivityPage';
 import { FinalProject } from './pages/FinalProject';
 import { Completion } from './pages/Completion';
+import { Profile } from './pages/Profile';
 
 function App() {
   return (
@@ -40,6 +41,7 @@ function App() {
             />
             <Route path="/final-project" element={<FinalProject />} />
             <Route path="/completion" element={<Completion />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Routes>
       </BrowserRouter>

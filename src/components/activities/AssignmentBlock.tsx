@@ -28,7 +28,7 @@ export function AssignmentBlock({
       <div className="rounded-xl border border-kelp-500/30 bg-kelp-500/8 px-4 py-4 flex items-start gap-3">
         <CheckCircle2 className="w-5 h-5 text-kelp-500 shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-semibold text-ink-900">Brief submitted!</p>
+          <p className="text-sm font-semibold text-ink-900">Brief submitted</p>
           <p className="text-xs text-ink-500 mt-0.5">
             Your Ocean Impact Brief has been added to your project workspace. You earned the{' '}
             <span className="font-semibold text-ink-700">Creator</span> badge.

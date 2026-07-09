@@ -1,13 +1,12 @@
 import { Clock, BookOpen } from 'lucide-react';
-import { Icon } from '../ui/Icon';
 import { ProgressRing } from '../ui/ProgressRing';
 import { useProgress } from '../../state/ProgressContext';
 import type { Module } from '../../types';
 
-const colorMap: Record<string, { bg: string; ring: string }> = {
-  ocean: { bg: 'bg-ocean-700', ring: '#2B5876' },
-  slate: { bg: 'bg-slate-600', ring: '#5B6B76' },
-  coral: { bg: 'bg-coral-500', ring: '#FF8A65' },
+const colorMap: Record<string, { ring: string }> = {
+  ocean: { ring: '#2B5876' },
+  slate: { ring: '#5B6B76' },
+  coral: { ring: '#FF8A65' },
 };
 
 export function ModuleHeader({ module }: { module: Module }) {
@@ -20,12 +19,7 @@ export function ModuleHeader({ module }: { module: Module }) {
     <div className="relative overflow-hidden rounded-2xl bg-ocean-900 p-6 sm:p-8 text-white mb-8">
       <div className="relative flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <span className={`w-9 h-9 rounded-xl ${colors.bg} flex items-center justify-center`}>
-              <Icon name={module.icon} className="w-4.5 h-4.5 text-white" />
-            </span>
-            <p className="text-xs font-bold uppercase tracking-widest text-ocean-200">{module.tagline}</p>
-          </div>
+          <p className="text-xs font-bold uppercase tracking-widest text-ocean-200 mb-3">{module.tagline}</p>
           <h1 className="font-display font-bold text-2xl sm:text-3xl mb-2.5">{module.title}</h1>
           <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">{module.description}</p>
           <div className="flex items-center gap-4 mt-5 text-xs font-semibold text-white/70">
